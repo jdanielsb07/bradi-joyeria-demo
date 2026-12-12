@@ -4,14 +4,36 @@ Demo de venta preparado por **FullColor Technology**: inventario por charola, ve
 
 > No es el sistema final. Los datos viven en el navegador (`localStorage`) y todos son de ejemplo.
 
-## Correr
+## Correr en la laptop, sin internet
+
+Solo se necesita [Node.js](https://nodejs.org) (versión LTS). La primera vez hace falta internet para instalar; después funciona sin conexión: la fuente Inter y los logos están incluidos y los datos se guardan en el navegador.
+
+**Con doble clic:**
+- Mac: `Iniciar demo.command` (la primera vez: clic derecho → Abrir).
+- Windows: `Iniciar demo.bat`.
+
+La primera vez instala y prepara el demo; después abre el navegador en `http://localhost:3000` en segundos. Para detenerlo, cierra la ventana.
+
+**Desde la terminal:**
 
 ```bash
-npm install
-npm run dev     # http://localhost:3000
-npm test        # pruebas de la lógica del corte
-npm run build   # build de producción (Vercel o VPS)
+npm install       # solo la primera vez (con internet)
+npm run build     # genera el demo en out/
+npm run demo      # lo sirve en http://localhost:3000 y abre el navegador
 ```
+
+La ventana también muestra una dirección para abrirlo **desde el celular** si está en la misma red Wi-Fi que la laptop.
+
+> Si cambias el código, borra la carpeta `out/` (o corre `npm run build`) para regenerarla.
+
+## Desarrollo
+
+```bash
+npm run dev     # modo desarrollo en http://localhost:3000
+npm test        # pruebas de la lógica del corte
+```
+
+`out/` es un sitio estático: también se puede subir tal cual a Vercel, a la VPS o a cualquier hosting.
 
 ## Antes de cada presentación
 

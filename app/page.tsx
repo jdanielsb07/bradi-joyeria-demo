@@ -1,5 +1,9 @@
-import { redirect } from "next/navigation";
+"use client";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 
 export default function Home() {
-  redirect("/inicio");
+  const router = useRouter();
+  useEffect(() => router.replace("/inicio/"), [router]);
+  return null;
 }
