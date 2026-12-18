@@ -1,5 +1,5 @@
 "use client";
-import { Menu, MoreHorizontal, X } from "lucide-react";
+import { Menu, MoreHorizontal, Smartphone, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -44,6 +44,16 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
       <div className="flex-1 overflow-y-auto px-3">
         <NavLinks onNavigate={onNavigate} />
       </div>
+      <div className="px-3 pb-3">
+        <Link
+          href="/movil"
+          onClick={onNavigate}
+          className="flex items-center gap-3 rounded-lg border border-white/15 px-3 py-2 text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white"
+        >
+          <Smartphone className="size-[18px] text-white/60" />
+          Ver app móvil
+        </Link>
+      </div>
       <div className="border-t border-white/10 px-6 py-4">
         <p className="text-[11px] leading-relaxed text-white/50">
           Desarrollado por
@@ -64,6 +74,9 @@ export function AppShell({ children }: { children: ReactNode }) {
   }, [open]);
 
   const actual = NAV.find((n) => pathname.startsWith(n.href));
+
+  // La presentación de la app móvil va a pantalla completa, sin barra lateral.
+  if (pathname.startsWith("/movil")) return <>{children}</>;
 
   return (
     <div className="min-h-dvh bg-zinc-50/40">
